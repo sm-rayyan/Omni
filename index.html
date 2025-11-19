@@ -3,46 +3,33 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Your Smart Home Company</title>
+<title>Omni Smart Homes</title>
 
 <style>
-    :root {
-        --bg: #f5efe6;
-        --card: #fff9f2;
-        --text: #3b2f2f;
-        --accent: #b08968;
-        --accent2: #7f5539;
-
-        --dark-bg: #1a1a1a;
-        --dark-card: #2a2a2a;
-        --dark-text: #e6e6e6;
-        --dark-accent: #d4a373;
-    }
-
+    /* COLORS */
     body {
         margin: 0;
         font-family: Arial, sans-serif;
-        background: var(--bg);
-        color: var(--text);
+        background: #f5efe6;
+        color: #3b2f2f;
         transition: 0.3s;
     }
 
+    /* NAVBAR */
     .navbar {
         display: flex;
         justify-content: space-between;
         padding: 20px;
-        background: var(--card);
+        background: #fff9f2;
         box-shadow: 0 2px 8px #0000001a;
     }
-
     .logo {
         font-size: 22px;
         font-weight: bold;
-        color: var(--accent2);
+        color: #7f5539;
     }
-
     .toggle-btn {
-        background: var(--accent);
+        background: #b08968;
         border: none;
         padding: 10px 18px;
         border-radius: 25px;
@@ -52,41 +39,39 @@
         transition: 0.3s;
     }
 
+    /* SEARCH BAR */
     .search-container {
         margin: 30px auto;
         width: 80%;
         display: flex;
         justify-content: center;
     }
-
     .search-container input {
         width: 60%;
         padding: 12px;
-        border: 2px solid var(--accent);
+        border: 2px solid #b08968;
         border-radius: 25px;
-        background: var(--card);
+        background: #fff9f2;
     }
 
+    /* PRODUCTS */
     .products {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         gap: 20px;
         padding: 40px 10%;
     }
-
     .product-card {
-        background: var(--card);
+        background: #fff9f2;
         padding: 20px;
         border-radius: 15px;
         text-align: center;
         box-shadow: 0 4px 10px #00000020;
         transition: 0.3s;
     }
-
     .product-card:hover {
         transform: scale(1.03);
     }
-
     .product-card img {
         width: 100%;
         height: 150px;
@@ -94,66 +79,84 @@
         border-radius: 12px;
         background: #ddd;
     }
-
     .product-card h3 {
-        color: var(--accent2);
+        color: #7f5539;
     }
 
+    /* CALCULATOR */
     .calculator {
         margin: 50px auto;
         width: 80%;
         padding: 40px;
-        background: var(--card);
+        background: #fff9f2;
         border-radius: 15px;
         box-shadow: 0 4px 10px #00000020;
     }
-
     .calculator input {
         width: 100%;
         padding: 10px;
         margin: 8px 0;
         border-radius: 10px;
-        border: 1px solid var(--accent);
-        background: var(--bg);
+        border: 1px solid #b08968;
+        background: #f5efe6;
     }
-
     .calc-btn {
         margin-top: 10px;
         width: 100%;
         padding: 12px;
-        background: var(--accent2);
+        background: #7f5539;
         border: none;
         border-radius: 10px;
         color: white;
         cursor: pointer;
     }
-
     .output-box {
         margin-top: 15px;
         padding: 12px;
-        background: var(--bg);
+        background: #f5efe6;
         border-radius: 10px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+        margin-top: 60px;
+        padding: 35px;
+        background: #f3efe7;
+        border-top: 1px solid #d9d2c4;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        color: #3b2f2f;
+        transition: 0.3s;
+    }
+    footer a {
+        color: #7f5539;
+        text-decoration: none;
         font-weight: bold;
     }
 
+    /* DARK MODE */
     body.dark {
-        background: var(--dark-bg);
-        color: var(--dark-text);
+        background: #1a1a1a;
+        color: #e6e6e6;
     }
-
     body.dark .navbar,
     body.dark .product-card,
-    body.dark .calculator {
-        background: var(--dark-card);
+    body.dark .calculator,
+    body.dark footer {
+        background: #2a2a2a;
         box-shadow: 0 4px 12px #00000040;
+        color: #e6e6e6;
     }
-
     body.dark .toggle-btn {
-        background: var(--dark-accent);
+        background: #d4a373;
+    }
+    body.dark footer a {
+        color: #d4a373;
     }
 </style>
 </head>
-
 <body>
 
 <!-- NAVBAR -->
@@ -167,27 +170,23 @@
     <input type="text" placeholder="Search products..." id="searchInput" onkeyup="searchProducts()">
 </div>
 
-<!-- PRODUCT GRID -->
+<!-- PRODUCTS -->
 <div class="products" id="productGrid">
-
     <div class="product-card" data-name="Smart Socket">
-        <img src="https://omnicloudsolutions.com/wp-content/uploads/2021/12/smart-wall-socket.png" alt="Smart Socket" />
+        <img src="https://omnicloudsolutions.com/wp-content/uploads/2021/12/smart-wall-socket.png" alt="Smart Socket">
         <h3>Smart Socket</h3>
         <p>Remote-controlled power outlet with energy monitoring.</p>
     </div>
-
     <div class="product-card" data-name="Smart Light Switch">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.hqjEjF4soHDV5otnSKWymgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Light Switch" />
+        <img src="https://tse3.mm.bing.net/th/id/OIP.hqjEjF4soHDV5otnSKWymgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Light Switch">
         <h3>Smart Light Switch</h3>
         <p>Modern Wi-Fi touch switch with full app automation.</p>
     </div>
-
     <div class="product-card" data-name="AC + Fan Controller">
-        <img src="https://tse1.mm.bing.net/th/id/OIP.8UIGJQ-U-GFrldVe4KIKOAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="AC Fan Controller" />
+        <img src="https://tse1.mm.bing.net/th/id/OIP.8UIGJQ-U-GFrldVe4KIKOAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="AC Fan Controller">
         <h3>AC + Fan Controller</h3>
         <p>One device that controls your AC and fan speeds directly from the app.</p>
     </div>
-
 </div>
 
 <!-- CALCULATOR -->
@@ -208,33 +207,38 @@
     <div class="output-box" id="result">Your total will appear here.</div>
 </div>
 
+<!-- FOOTER -->
+<footer>
+    <p style="margin:0; font-size:16px;">© 2025 Omni Smart Homes</p>
+    <p style="margin:10px 0 0 0;">
+        <a href="https://gemsedu-my.sharepoint.com/:p:/g/personal/smrayyan_a_chs_gemsed_com/IQBvjGrdCWHNTJcAzY972jKCAdcBtP5bcnvETWMSE4EJbXM?e=ed982c" target="_blank">Learn More</a>
+    </p>
+</footer>
+
 <script>
-    function toggleTheme() {
-        document.body.classList.toggle("dark");
-    }
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
 
-    function searchProducts() {
-        let input = document.getElementById("searchInput").value.toLowerCase();
-        let cards = document.querySelectorAll(".product-card");
+function searchProducts() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".product-card");
+    cards.forEach(card => {
+        let name = card.getAttribute("data-name").toLowerCase();
+        card.style.display = name.includes(input) ? "block" : "none";
+    });
+}
 
-        cards.forEach(card => {
-            let name = card.getAttribute("data-name").toLowerCase();
-            card.style.display = name.includes(input) ? "block" : "none";
-        });
-    }
-
-    function calculateCost() {
-        let socketCost = 35;  
-        let switchCost = 45;
-        let acfanCost = 95; // combined controller
-
-        let total =
-            (document.getElementById("sockets").value * socketCost) +
-            (document.getElementById("switches").value * switchCost) +
-            (document.getElementById("acfan").value * acfanCost);
-
-        document.getElementById("result").innerText = "Estimated Cost: AED " + total;
-    }
+function calculateCost() {
+    let socketCost = 35;
+    let switchCost = 45;
+    let acfanCost = 95;
+    let total =
+        (document.getElementById("sockets").value * socketCost) +
+        (document.getElementById("switches").value * switchCost) +
+        (document.getElementById("acfan").value * acfanCost);
+    document.getElementById("result").innerText = "Estimated Cost: AED " + total;
+}
 </script>
 
 </body>
